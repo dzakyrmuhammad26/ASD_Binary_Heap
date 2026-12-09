@@ -57,6 +57,34 @@ class BinaryHeap{
 		return minChild;
 	}
 	
+	public void percolateDown(int index_parent) {
+		int child;
+		int temp = heap[index_parent];
+		while(index_child(index_parent, 1) < heapSize) {
+			child = minimum_child(index_parent);
+			if(heap[child] < temp) {
+				heap[index_parent] = heap[child];
+			}
+			else
+				break;
+			index_parent = child;
+		}
+		heap[index_parent] = temp;
+	}
+	
+	public int delete() {
+		int ind = 0;
+		if(isEmpty()) {
+			System.out.println("Binary Heap Kosong");
+		}
+		int x = heap[ind];
+		heap[ind] = heap[heapSize-1];
+		heapSize--;
+		percolateDown(ind);
+		return x;
+	}
+	
+	
 	
 }
 
